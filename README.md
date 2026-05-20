@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+This is a [Next.js](https://nextjs.org) full-stack blog: App Router, Prisma + PostgreSQL, Auth.js, Cloudinary uploads, and a React admin dashboard.
 
-## Getting Started
+## Getting started
 
-First, run the development server:
+Install dependencies and run the dev server:
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Copy `.env.example` to `.env` and fill variables. See **[docs/DEPLOYMENT.md](docs/DEPLOYMENT.md)** for Vercel production env, analytics, SEO routes, and a **Cloudinary production checklist**.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Analytics and SEO
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- **Vercel Analytics:** `@vercel/analytics` in `app/layout.tsx` — enable Analytics in the Vercel project dashboard.
+- **Google Analytics (optional):** set `NEXT_PUBLIC_GA_ID` in `.env` / Vercel.
+- **Canonical / OG URLs:** set `NEXT_PUBLIC_SITE_URL` in production (falls back to `AUTH_URL`, then `VERCEL_URL`).
+- **Sitemap / robots:** `app/sitemap.ts` and `app/robots.ts` (built at `/sitemap.xml` and `/robots.txt`).
+- **Default OG image:** `app/opengraph-image.tsx`.
 
-## Learn More
+## API routes (Phase 5)
 
-To learn more about Next.js, take a look at the following resources:
+Admin mutations use the **logged-in session cookie** from Auth.js (same browser session as the dashboard). For `POST`/`PATCH`/`DELETE`, call the API from the browser or send the `Cookie` header from an authenticated client.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Method | Path | Description |
+|--------|------|-------------|
+| `GET` | `/api/posts` | List posts. Query: `page`, `limit`, `q`, `scope=public` (default) or `scope=admin` (all posts, admin only). |
+| `POST` | `/api/posts` | Create post (admin). JSON body matches post fields (`title`, `content`, `featured`, `published`, `tags` string or array, etc.). |
+| `GET` | `/api/posts/[id]` | Single post by id (published, or draft if admin). |
+| `PATCH` | `/api/posts/[id]` | Update post (admin). |
+| `DELETE` | `/api/posts/[id]` | Delete post (admin). |
+| `GET` | `/api/posts/[id]/comments` | Approved comments (`?pending=1` + admin lists all for moderation). |
+| `POST` | `/api/posts/[id]/comments` | Add comment. Guests must send `authorName` + `authorEmail`. |
+| `PATCH` | `/api/comments/[commentId]` | Set `{"approved": boolean}` (admin). |
+| `DELETE` | `/api/comments/[commentId]` | Delete comment (admin). |
+| `POST` | `/api/upload` | Multipart field `file` (image, max 5MB). Returns `{ url }` (HTTPS Cloudinary URL). Requires Cloudinary env vars. |
 
 ## Deploy on Vercel
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+See [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) for environment variables and verification steps.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to load [Inter](https://fonts.google.com/specimen/Inter).
+
+## Learn More
+
+- [Next.js Documentation](https://nextjs.org/docs)
+- [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying)

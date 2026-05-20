@@ -2,26 +2,133 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
-
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+@layer base {
+  /* Design system: pure black + dark gray + neon accents (PROJECT_SPEC) */
+  :root,
+  .dark {
+    --background: #000000;
+    --foreground: #ffffff;
+    --card: #1a1a1a;
+    --card-foreground: #ffffff;
+    --popover: #1a1a1a;
+    --popover-foreground: #ffffff;
+    --primary: #8b5cf6;
+    --primary-foreground: #ffffff;
+    --secondary: #1a1a1a;
+    --secondary-foreground: #e5e5e5;
+    --muted: #1a1a1a;
+    --muted-foreground: #a3a3a3;
+    --accent: #06b6d4;
+    --accent-foreground: #000000;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #262626;
+    --input: #262626;
+    --ring: #8b5cf6;
+    --radius: 0.625rem;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .markdown-body {
+    @apply text-sm leading-relaxed text-muted-foreground md:text-base;
+  }
+
+  .markdown-body h1 {
+    @apply mb-4 mt-10 text-3xl font-bold tracking-tight text-foreground first:mt-0;
+  }
+
+  .markdown-body h2 {
+    @apply mb-3 mt-8 text-2xl font-semibold tracking-tight text-foreground;
+  }
+
+  .markdown-body h3 {
+    @apply mb-2 mt-6 text-xl font-semibold text-foreground;
+  }
+
+  .markdown-body p {
+    @apply my-4;
+  }
+
+  .markdown-body ul {
+    @apply my-4 list-disc space-y-2 pl-6;
+  }
+
+  .markdown-body ol {
+    @apply my-4 list-decimal space-y-2 pl-6;
+  }
+
+  .markdown-body li {
+    @apply marker:text-brand-purple;
+  }
+
+  .markdown-body a {
+    @apply text-brand-cyan underline-offset-4 hover:underline;
+  }
+
+  .markdown-body blockquote {
+    @apply border-l-4 border-brand-purple pl-4 italic text-foreground;
+  }
+
+  .markdown-body code {
+    @apply rounded bg-muted px-1.5 py-0.5 text-[0.85em] text-foreground;
+  }
+
+  .markdown-body pre {
+    @apply my-4 overflow-x-auto rounded-lg border border-border bg-background p-4 text-sm text-foreground;
+  }
+
+  .markdown-body pre code {
+    @apply bg-transparent p-0 text-sm;
+  }
+
+  .markdown-body hr {
+    @apply my-8 border-border;
+  }
+
+  .markdown-body img {
+    @apply my-6 max-h-[480px] w-full rounded-lg border border-border object-cover;
+  }
+
+  .markdown-body table {
+    @apply my-6 w-full border-collapse overflow-hidden rounded-lg border border-border text-sm;
+  }
+
+  .markdown-body th,
+  .markdown-body td {
+    @apply border border-border px-3 py-2 text-left;
+  }
+
+  .markdown-body th {
+    @apply bg-muted text-foreground;
   }
 }
